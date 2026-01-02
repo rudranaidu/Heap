@@ -1,0 +1,70 @@
+Heap
+  
+  Transform and Conquer -> we will tranfrom the representation of input
+                           If we reorgainize the input then the bottleneck of operations might be improved
+  
+  
+  So transform will also takes some time
+  insert n elements in new Datastructure takes n Log n times
+  Extract min from the transformed structure takes log n times
+  
+  two operations for minHeap
+     insert
+     extract min
+  
+  operations for maxHeap
+     insert
+     extract max;
+     
+     
+ Abstract DS -> we dont know what is the concrete implementation of DS
+  
+  PriorityQueue ADT:
+       insert (push)
+       delete (delete item which has highest priority) 
+  
+  
+  Heap sort implementation relies on Max priority queue
+  
+  
+  How priority Queue is implemented
+       now it is concrete implementation of ADT
+       First Array implementation:
+          
+          Unsort array
+              insert: O(1)
+              Extract-max: O(n)
+    Linear datastructure dont work as it takes more time to insert and extract.
+    
+    
+    we should rely on non linear datastructure to create a heap
+    
+    First one is tree->
+    
+    in a tree there are 1 node at root level ie 0
+                        2 nodes at level 1 --> 2^1
+                        4 nodes at level 2 -> 2^2
+                         etc
+                         
+                        at level h we have 2^h nodes
+                        
+     1 + 2+ 2^2 + 2^3 + ...... + 2^h = n total number of nodes
+           Geometric series
+            
+     Height of the tree is O(logn)
+     
+     
+     Heap property:
+       Priority of any node is greater than of its children
+       Max value will be at root
+       
+     
+    For any node i, its parent has the index at  i/2
+    and its two children are at indexes 2i & 2i+1
+              
+              
+  
+  
+    other design strategies
+         Divide and conquer
+         Bruteforce
