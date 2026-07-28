@@ -1,0 +1,305 @@
+# Java Comparator & Custom Sorting Cheat Sheet
+
+## Comparator Rule
+
+A comparator decides the order of two elements.
+
+```java
+(a, b) -> {
+    // negative -> a comes first
+    // positive -> b comes first
+    // zero     -> both are equal
+}
+```
+
+---
+
+# 1. Integer Sorting
+
+### Ascending
+
+```java
+(a, b) -> Integer.compare(a, b)
+```
+
+### Descending
+
+```java
+(a, b) -> Integer.compare(b, a)
+```
+
+---
+
+# 2. String Sorting
+
+### Alphabetical
+
+```java
+(a, b) -> a.compareTo(b)
+```
+
+### Reverse Alphabetical
+
+```java
+(a, b) -> b.compareTo(a)
+```
+
+### By Length
+
+```java
+(a, b) -> Integer.compare(a.length(), b.length())
+```
+
+### By Length (Longest First)
+
+```java
+(a, b) -> Integer.compare(b.length(), a.length())
+```
+
+---
+
+# 3. Sorting Objects
+
+```java
+class Student {
+    String name;
+    int marks;
+}
+```
+
+### Marks Ascending
+
+```java
+(a, b) -> Integer.compare(a.marks, b.marks)
+```
+
+### Marks Descending
+
+```java
+(a, b) -> Integer.compare(b.marks, a.marks)
+```
+
+### Marks Descending, Name Ascending
+
+```java
+(a, b) -> {
+    int cmp = Integer.compare(b.marks, a.marks);
+
+    if (cmp != 0)
+        return cmp;
+
+    return a.name.compareTo(b.name);
+}
+```
+
+---
+
+# 4. Sorting Arrays
+
+### Primitive int[]
+
+```java
+Arrays.sort(arr);
+```
+
+### Integer[] Descending
+
+```java
+Arrays.sort(arr,
+    (a, b) -> Integer.compare(b, a));
+```
+
+> Note: `int[]` cannot use a custom comparator. Use `Integer[]`.
+
+---
+
+# 5. Sorting Lists
+
+### Ascending
+
+```java
+list.sort((a, b) -> Integer.compare(a, b));
+```
+
+### Descending
+
+```java
+list.sort((a, b) -> Integer.compare(b, a));
+```
+
+---
+
+# 6. Sorting Maps
+
+Maps themselves are not sorted by value.
+
+Convert entries into a list:
+
+```java
+List<Map.Entry<String,Integer>> list =
+    new ArrayList<>(map.entrySet());
+```
+
+### Sort by Value Descending, Key Ascending
+
+```java
+list.sort((a, b) -> {
+
+    int cmp =
+        Integer.compare(b.getValue(), a.getValue());
+
+    if (cmp != 0)
+        return cmp;
+
+    return a.getKey().compareTo(b.getKey());
+
+});
+```
+
+---
+
+# 7. PriorityQueue
+
+### Min Heap (Default)
+
+```java
+PriorityQueue<Integer> pq =
+    new PriorityQueue<>();
+```
+
+### Max Heap
+
+```java
+PriorityQueue<Integer> pq =
+    new PriorityQueue<>(
+        (a, b) -> Integer.compare(b, a)
+    );
+```
+
+### Object Max Heap
+
+```java
+PriorityQueue<Student> pq =
+    new PriorityQueue<>(
+        (a, b) ->
+            Integer.compare(b.marks, a.marks)
+    );
+```
+
+### Top K Frequent Words
+
+```java
+PriorityQueue<Map.Entry<String,Integer>> pq =
+    new PriorityQueue<>((a, b) -> {
+
+        int cmp =
+            Integer.compare(
+                b.getValue(),
+                a.getValue());
+
+        if (cmp != 0)
+            return cmp;
+
+        return a.getKey().compareTo(b.getKey());
+
+    });
+```
+
+---
+
+# 8. TreeMap
+
+### Ascending Keys
+
+```java
+TreeMap<String,Integer> map =
+    new TreeMap<>();
+```
+
+### Descending Keys
+
+```java
+TreeMap<String,Integer> map =
+    new TreeMap<>(
+        (a, b) -> b.compareTo(a)
+    );
+```
+
+> TreeMap always sorts **keys**, never values.
+
+---
+
+# 9. TreeSet
+
+### Ascending
+
+```java
+TreeSet<Integer> set =
+    new TreeSet<>();
+```
+
+### Descending
+
+```java
+TreeSet<Integer> set =
+    new TreeSet<>(
+        (a, b) -> Integer.compare(b, a)
+    );
+```
+
+---
+
+# 10. Java 8 Comparator Helpers
+
+### Sort by One Field
+
+```java
+students.sort(
+    Comparator.comparingInt(s -> s.marks)
+);
+```
+
+### Descending
+
+```java
+students.sort(
+    Comparator.comparingInt((Student s) -> s.marks)
+              .reversed()
+);
+```
+
+### Multiple Fields
+
+```java
+students.sort(
+    Comparator.comparingInt((Student s) -> s.marks)
+              .reversed()
+              .thenComparing(s -> s.name)
+);
+```
+
+---
+
+# Universal Comparator Template
+
+```java
+(a, b) -> {
+
+    int cmp = /* primary comparison */;
+
+    if (cmp != 0)
+        return cmp;
+
+    return /* tie-breaker */;
+
+}
+```
+
+Think in this order:
+
+1. Primary sorting field
+2. Ascending or descending?
+3. Tie-breaker
+4. Another tie-breaker (if needed)
+
+This single pattern works for `Arrays.sort()`, `List.sort()`, `PriorityQueue`, `TreeMap`, and `TreeSet`.
